@@ -1,6 +1,5 @@
 const { App, Stack, Tags } = require('aws-cdk-lib');
 const ec2 = require('aws-cdk-lib/aws-ec2');
-const eks = require('aws-cdk-lib/aws-eks');
 const lambda = require('aws-cdk-lib/aws-lambda');
 const rds = require('aws-cdk-lib/aws-rds');
 
@@ -46,17 +45,9 @@ class WebAppStack extends Stack {
       deletionProtection: false,
     });
     Tags.of(db).add('Name', 'my-db');
-
-    new eks.Cluster(this, 'MyEKSCluster', {
-      clusterName: 'my-eks-extended',
-      version: eks.KubernetesVersion.V1_24,
-      vpc: ec2.Vpc.fromLookup(this, 'EksVPC', { isDefault: true }),
-      defaultCapacity: 100,
-      defaultCapacityInstance: new ec2.InstanceType('c5.2xlarge'),
-    });
   }
 }
 
 const app = new App();
-new WebAppStack(app, 'WebAppStack', { env: { account: '123456789012', region: 'us-east-1' } });
+new WebAppStack(app, 'WebAppStackJavaScript', { env: { account: '123456789012', region: 'us-east-1' } });
 app.synth();

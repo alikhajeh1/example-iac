@@ -35,14 +35,26 @@ resource "aws_lambda_function" "my_hello_world" {
   }
 }
 
+resource "aws_secretsmanager_secret" "my_db_secret" {
+  name = "my-db-secret"
+}
+
+resource "aws_secretsmanager_secret_version" "my_db_secret_version" {
+  secret_id = aws_secretsmanager_secret.my_db_secret.id
+  secret_string = jsonencode({
+    username = "admin"
+    password = "yourpassword"
+  })
+}
+
 resource "aws_db_instance" "my_db" {
   identifier          = "mysql57-extended"
   engine              = "mysql"
   engine_version      = "5.7.44"
   instance_class      = "c5.2xlarge"
   allocated_storage   = 20
-  username            = "admin"
-  password            = "yourpassword"
+  username            = jsondecode(aws_secretsmanager_secret_version.my_db_secret_version.secret_string)["username"]
+  password            = jsondecode(aws_secretsmanager_secret_version.my_db_secret_version.secret_string)["password"]
   db_name             = "exampledb"
   publicly_accessible = false
   skip_final_snapshot = true
@@ -50,23 +62,5 @@ resource "aws_db_instance" "my_db" {
 
   tags = {
     Name = "my-db"
-  }
-}
-
-module "eks" {
-  source          = "terraform-aws-modules/eks/aws"
-  cluster_name    = "my-eks-extended"
-  cluster_version = "1.24"
-  subnet_ids      = ["subnet-abc123", "subnet-def456"]
-  vpc_id          = "vpc-123456"
-
-  node_groups = {
-    default = {
-      desired_capacity = 100
-      max_capacity     = 300
-      min_capacity     = 50
-
-      instance_types = ["c5.2xlarge"]
-    }
   }
 }

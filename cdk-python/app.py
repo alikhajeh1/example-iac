@@ -1,9 +1,7 @@
 from aws_cdk import App, Stack, Tags
 from aws_cdk import aws_ec2 as ec2
-from aws_cdk import aws_eks as eks
 from aws_cdk import aws_lambda as lambda_
 from aws_cdk import aws_rds as rds
-from aws_cdk.lambda_layer_kubectl_v24 import KubectlV24Layer
 from constructs import Construct
 
 
@@ -56,18 +54,7 @@ class WebAppStack(Stack):
         )
         Tags.of(db).add("Name", "my-db")
 
-        eks.Cluster(
-            self,
-            "MyEKSCluster",
-            cluster_name="my-eks-extended",
-            version=eks.KubernetesVersion.V1_24,
-            kubectl_layer=KubectlV24Layer(self, "KubectlLayer"),
-            vpc=ec2.Vpc.from_lookup(self, "EksVPC", is_default=True),
-            default_capacity=100,
-            default_capacity_instance=ec2.InstanceType("c5.2xlarge"),
-        )
-
 
 app = App()
-WebAppStack(app, "WebAppStack", env={"account": "123456789012", "region": "us-east-1"})
+WebAppStack(app, "WebAppStackPython", env={"account": "123456789012", "region": "us-east-1"})
 app.synth()

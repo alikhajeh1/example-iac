@@ -34,6 +34,16 @@ Resources:
         - Key: Environment
           Value: Prod
 
+  MyDatabaseSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: MyDatabaseSecret
+      GenerateSecretString:
+        SecretStringTemplate: '{"username": "admin"}'
+        GenerateStringKey: password
+        PasswordLength: 30
+        ExcludeCharacters: '"@/\'
+
   MyDatabase:
     Type: AWS::RDS::DBInstance
     Properties:
@@ -42,22 +52,11 @@ Resources:
       EngineVersion: '5.7.44'
       DBInstanceClass: db.c5.2xlarge
       AllocatedStorage: 20
-      MasterUsername: admin
-      MasterUserPassword: yourpassword
+      MasterUsername: !Sub '{{resolve:secretsmanager:${MyDatabaseSecret}:SecretString:username}}'
+      MasterUserPassword: !Sub '{{resolve:secretsmanager:${MyDatabaseSecret}:SecretString:password}}'
       DBName: exampledb
       PubliclyAccessible: false
       DeletionProtection: false
       Tags:
         - Key: Name
           Value: my-db
-
-  MyEKSCluster:
-    Type: AWS::EKS::Cluster
-    Properties:
-      Name: my-eks-extended
-      Version: '1.24'
-      RoleArn: arn:aws:iam::123456789012:role/eks-cluster-role
-      ResourcesVpcConfig:
-        SubnetIds:
-          - subnet-abc123
-          - subnet-def456

@@ -1,6 +1,6 @@
 # Example Repo
 
-[![infracost](https://img.shields.io/endpoint?url=https://dashboard.api.infracost.io/shields/json/ff15881f-1875-469d-9e09-b9a9227ac666/repos/97ba57c7-0e4a-40cc-8b52-a398cafdc659/branch/6ed2d281-fbcd-45b6-905a-83a1ecde900c)](https://dashboard.infracost.io/org/infracost/repos/97ba57c7-0e4a-40cc-8b52-a398cafdc659)
+[![infracost](https://img.shields.io/endpoint?url=https://dashboard.api.infracost.io/shields/json/ff15881f-1875-469d-9e09-b9a9227ac666/repos/9e8497eb-7d38-4503-9359-9e406566ea13/branch/075f9e51-5eb3-485f-a5b9-67a5570c79a8)](https://dashboard.infracost.io/org/infracost/repos/9e8497eb-7d38-4503-9359-9e406566ea13?tab=branches)
 
 Use our [Get Started](https://www.infracost.io/docs) guide and the example projects in this repo to see how Infracost works.
 

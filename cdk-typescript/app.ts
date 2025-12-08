@@ -1,6 +1,5 @@
 import { App, Stack, StackProps, Tags } from 'aws-cdk-lib';
 import * as ec2 from 'aws-cdk-lib/aws-ec2';
-import * as eks from 'aws-cdk-lib/aws-eks';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as rds from 'aws-cdk-lib/aws-rds';
 import { Construct } from 'constructs';
@@ -47,17 +46,9 @@ class WebAppStack extends Stack {
       deletionProtection: false,
     });
     Tags.of(db).add('Name', 'my-db');
-
-    new eks.Cluster(this, 'MyEKSCluster', {
-      clusterName: 'my-eks-extended',
-      version: eks.KubernetesVersion.V1_24,
-      vpc: ec2.Vpc.fromLookup(this, 'EksVPC', { isDefault: true }),
-      defaultCapacity: 100,
-      defaultCapacityInstance: new ec2.InstanceType('c5.2xlarge'),
-    });
   }
 }
 
 const app = new App();
-new WebAppStack(app, 'WebAppStack', { env: { account: '123456789012', region: 'us-east-1' } });
+new WebAppStack(app, 'WebAppStackTypeScript', { env: { account: '123456789012', region: 'us-east-1' } });
 app.synth();

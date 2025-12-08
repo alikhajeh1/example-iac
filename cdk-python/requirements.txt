@@ -1,3 +1,2 @@
 aws-cdk-lib==2.111.0
-aws-cdk.lambda-layer-kubectl-v24
 constructs>=10.0.0
