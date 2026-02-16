@@ -39,6 +39,23 @@ resource "aws_secretsmanager_secret" "my_db_secret" {
   name = "my-db-secret"
 }
 
+resource "aws_lambda_function" "my_hello_world2" {
+  runtime       = "nodejs12.x"
+  handler       = "exports.test"
+  image_uri     = "test"
+  function_name = "test"
+  role          = "arn:aws:ec2:us-east-1:123123123123:instance/i-1231231231"
+
+  memory_size = 512
+  tags = {
+    Environment = "Prodali"
+  }
+}
+
+resource "aws_secretsmanager_secret" "my_db_secret" {
+  name = "my-db-secret"
+}
+
 resource "aws_secretsmanager_secret_version" "my_db_secret_version" {
   secret_id = aws_secretsmanager_secret.my_db_secret.id
   secret_string = jsonencode({
