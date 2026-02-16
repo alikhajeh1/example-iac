@@ -9,7 +9,7 @@ provider "aws" {
 resource "aws_instance" "my_web_app" {
   ami = "ami-005e54dee72cc1d00"
 
-  instance_type = "m3.xlarge" # <<<<<<<<<< Try changing this to m5.xlarge to compare the costs
+  instance_type = "m5.2xlarge" # <<<<<<<<<< Try changing this to m5.xlarge to compare the costs
 
   tags = {
     Environment = "production"
@@ -31,7 +31,24 @@ resource "aws_lambda_function" "my_hello_world" {
 
   memory_size = 512
   tags = {
-    Environment = "Prod"
+    Environment = "Prodali"
+  }
+}
+
+resource "aws_secretsmanager_secret" "my_db_secret" {
+  name = "my-db-secret"
+}
+
+resource "aws_lambda_function" "my_hello_world2" {
+  runtime       = "nodejs12.x"
+  handler       = "exports.test"
+  image_uri     = "test"
+  function_name = "test"
+  role          = "arn:aws:ec2:us-east-1:123123123123:instance/i-1231231231"
+
+  memory_size = 512
+  tags = {
+    Environment = "Prodali"
   }
 }
 
